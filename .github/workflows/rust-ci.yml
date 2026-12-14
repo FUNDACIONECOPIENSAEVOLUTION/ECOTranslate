@@ -1,0 +1,28 @@
+name: Rust core CI
+on:
+  push:
+    paths:
+      - 'ecotranslate-core/**'
+      - '.github/workflows/rust-ci.yml'
+  pull_request:
+    paths:
+      - 'ecotranslate-core/**'
+      - '.github/workflows/rust-ci.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ecotranslate-core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release
+      - run: cargo build --release
+
