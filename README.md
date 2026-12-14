@@ -48,6 +48,13 @@ Compilar el módulo Rust propio:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-rust.ps1
 ~~~
 
+
+Comprobar motores locales de IA y estimar viabilidad de memoria, sin instalar ni ejecutar modelos:
+
+~~~powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\inspect-ai-windows.ps1 -ModelSizeGB 1.0
+~~~
+
 ## Documentación
 
 - [Dependencias, enlaces oficiales y permisos](docs/DEPENDENCIES.md)
